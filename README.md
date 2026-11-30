@@ -6,7 +6,8 @@ chat. Your coding agent (Claude Code or Codex) asks what it needs, draws it in c
 the chat. Mark each render Yes, Maybe or No, comment on it, or tweak it with its sliders, and the agent makes the
 next round. Export saves PNG or GIF.
 
-The app can also install a skill, so Claude Code and Codex can use Design Machine from any folder.
+The app can also install a skill, so Claude Code and Codex can use Design Machine from any folder. From Claude Code,
+each round then shows up as a Claude artifact in your conversation, with the same Comments and Tweaks.
 
 This repository holds the releases only. The source code is private.
 
