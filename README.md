@@ -1,44 +1,63 @@
 # Design Machine
 
-Design Machine is a Mac app for making designed graphics by asking for them: YouTube thumbnails, posters, X and
-newsletter images, Instagram carousels, covers, art prints and animated GIFs. You describe what you want in the
-chat. Your coding agent (Claude Code or Codex) asks what it needs, draws it in code and hands back a round beside
-the chat. Mark each render Yes, Maybe or No, comment on it, or tweak it with its sliders, and the agent makes the
-next round. Export saves PNG or GIF.
+Design Machine lets Claude Code and Codex make designed graphics on your Mac: posters, YouTube thumbnails, X and
+newsletter images, Instagram posts and carousels, covers, art prints, animated GIFs and whole brands. You ask in the
+chat. The agent draws the piece in code and hands back a round. Mark each render Yes, Maybe or No, comment on it, or
+tweak it with its sliders, and the agent makes the next round.
 
-The app can also install a skill, so Claude Code and Codex can use Design Machine from any folder. From Claude Code,
-each round then shows up as a Claude artifact in your conversation, with the same Comments and Tweaks.
+It works from the terminal or either agent's desktop app, and Design Machine has a Mac app of its own.
 
 This repository holds the releases only. The source code is private.
 
-## Requirements
-
-- A Mac with Apple silicon (M1 or later).
-- [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex), installed and
-  logged in. The app chats through one of them, and calls them Claude and ChatGPT; it has no AI model of its own.
-
 ## Install
-
-**Download:** get [DesignMachine.dmg](https://github.com/shomoD9/design-machine-releases/releases/latest/download/DesignMachine.dmg),
-open it, and drag Design Machine into Applications.
-
-**Or, in Terminal:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/shomoD9/design-machine-releases/main/install.sh | sh
 ```
 
-This puts the app in `~/Applications` and opens it. If you installed from the DMG, it updates that copy in
-`/Applications` instead. Run the same line again to update; it quits the app first if it's open.
+This puts the app in `~/Applications` and links its skill into `~/.claude/skills` and `~/.agents/skills`, where Claude
+Code and Codex find it. Run the same line again to update.
 
-The app is signed with a Developer ID and notarized by Apple. The first time you open a downloaded copy, macOS
-asks whether to open an app from the internet; click Open.
+Or download [DesignMachine.dmg](https://github.com/shomoD9/design-machine-releases/releases/latest/download/DesignMachine.dmg),
+open it, drag Design Machine into Applications, open it, and click Install skill.
+
+You need:
+
+- A Mac with Apple silicon (M1 or later).
+- [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex), installed and signed
+  in. Design Machine has no AI model of its own.
+
+## Use it in Claude Code or Codex
+
+Start a new session in any folder and ask:
+
+```
+Make a poster for our jazz night, Friday at 9 pm, The Courtyard.
+```
+
+- The agent draws first and tells you what it assumed. Add "Interview me" and it asks before it draws. It always asks
+  first when you start a brand, a series or a campaign.
+- Claude Code shows each round as a private Claude artifact. Codex opens it in your browser, and so does Claude Code
+  where it cannot make artifacts. Comment there, then go back to the chat and say so.
+- Codex runs commands in a sandbox. It asks you once to let `graphic start` run outside it, which starts the renderer,
+  and it asks again when it needs the network to find images.
+- If the agent doesn't pick the skill up by itself, name it: `/design-machine` in Claude Code, `$design-machine` in Codex.
+
+## Use the app
+
+Open Design Machine and type what you want. It chats through Claude Code or Codex, and calls them Claude and ChatGPT.
+Each round appears beside the chat, and Export saves PNG or GIF.
+
+The app is signed with a Developer ID and notarized by Apple. The first time you open a downloaded copy, macOS asks
+whether to open an app from the internet; click Open.
 
 ## Where your work goes
 
-Your work lives in `~/DesignMachine/`: folders of pieces, each piece with its chat and rounds, plus `brands/` and
-`inbox/` for dropped images. Coming from 0.1? On first launch the app offers to file your old pieces into folders,
-and can undo it. To uninstall, delete the app; delete `~/DesignMachine/` too if you want your pieces gone.
+Your work lives in `~/DesignMachine/`: folders of pieces, each with its rounds, plus `brands/`. When an agent's sandbox
+keeps it out of there, the piece goes in a folder inside the one you started the agent in.
+
+To uninstall, delete the app, `~/.claude/skills/design-machine` and `~/.agents/skills/design-machine`. Delete
+`~/DesignMachine/` too if you want your pieces gone.
 
 ## Releases
 
