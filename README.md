@@ -5,6 +5,8 @@ newsletter images, Instagram posts and carousels, covers, art prints, animated G
 chat. The agent draws the piece in code and hands back a round. Mark each render Yes, Maybe or No, comment on it, or
 tweak it with its sliders, and the agent makes the next round.
 
+[![How Design Machine works: a prompt becomes a program that draws a jazz poster, each word is checked, a comment changes the label colour and a slider changes the record size.](https://raw.githubusercontent.com/shomoD9/design-machine-releases/main/docs/how-it-works.gif)](https://design.statemachines.app/video/demo.mp4)
+
 It works from the terminal or either agent's desktop app, and Design Machine has a Mac app of its own.
 
 This repository holds the releases only. The source code is private.
